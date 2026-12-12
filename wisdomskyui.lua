@@ -6,7 +6,7 @@ type ConfigType__DARKLUA_TYPE_a={
 	Focused:boolean,
 
 	Window:any,
-	WindUI:any,
+	wisdomskyui:any,
 	Tab:any,
 	Parent:Instance,
 }
@@ -752,7 +752,7 @@ do
 				if p and p.Window and p.Window.Debug then local
 					z, A=x:find":%d+: "
 
-					warn("[ WindUI: DEBUG Mode ] "..x)
+					warn("[ wisdomskyui: DEBUG Mode ] "..x)
 
 					return p:Notify{
 						Title="DEBUG Mode: Error",
@@ -1299,7 +1299,7 @@ do
 				}.IconFrame
 				L.Parent=J
 			elseif string.find(x,"http")and not string.find(x,"roblox.com")then
-				local L="WindUI/"..B.."/assets/."..C.."-"..z..".png"
+				local L="wisdomskyui/"..B.."/assets/."..C.."-"..z..".png"
 				local M,N=pcall(function()
 						task.spawn(function()
 								local M=r.Request
@@ -1319,7 +1319,7 @@ do
 								else
 									warn(
 										string.format(
-											"[ WindUI.Creator ] Failed to load custom asset '%s': %s",
+											"[ wisdomskyui.Creator ] Failed to load custom asset '%s': %s",
 											L,
 											tostring(O)
 										)
@@ -1332,7 +1332,7 @@ do
 					end)
 				if not M then
 					warn(
-						"[ WindUI.Creator ]  '"..identifyexecutor()
+						"[ wisdomskyui.Creator ]  '"..identifyexecutor()
 						or"Studio".."' doesnt support the URL Images. Error: "..N
 					)
 
@@ -2311,7 +2311,7 @@ do
 
 		return[[
 {
-    "name": "windui",
+    "name": "wisdomskyui",
     "version": "1.6.65",
     "main": "./dist/main.lua",
     "repository": "https://github.com/Footagesus/WindUI",
@@ -2620,7 +2620,7 @@ do
 				UIPadding=12,
 
 				Window=ag,
-				WindUI=ah,
+				wisdomskyui=ah,
 
 				UIElements={},
 			}
@@ -2770,7 +2770,7 @@ do
 
 		function aa.new(ag,ah,ai,aj)
 			local ak=a.load'o'
-			local al=ak.Create(true,"Popup",ag.Window,ag.WindUI,ag.WindUI.ScreenGui.KeySystem)
+			local al=ak.Create(true,"Popup",ag.Window,ag.wisdomskyui,ag.wisdomskyui.ScreenGui.KeySystem)
 
 			local am={}
 
@@ -3051,7 +3051,7 @@ do
 					})
 
 				for i,l in next,ag.KeySystem.API do
-					local m=ag.WindUI.Services[l.Type]
+					local m=ag.wisdomskyui.Services[l.Type]
 					if m then
 						local p={}
 						for r,u in next,m.Args do
@@ -3137,7 +3137,7 @@ do
 							end)
 						ab.AddSignal(v.MouseButton1Click,function()
 								r.Copy()
-								ag.WindUI:Notify{
+								ag.wisdomskyui:Notify{
 									Title="Key System",
 									Content="Key link copied to clipboard.",
 									Image="key",
@@ -3193,7 +3193,7 @@ do
 								ai(true)
 							end
 						else
-							ag.WindUI:Notify{
+							ag.wisdomskyui:Notify{
 								Title="Key System. Error",
 								Content="Invalid key.",
 								Icon="triangle-alert",
@@ -3226,7 +3226,7 @@ do
 						if b then
 							handleSuccess(aA)
 						else
-							ag.WindUI:Notify{
+							ag.wisdomskyui:Notify{
 								Title="Key System. Error",
 								Content=d,
 								Icon="triangle-alert",
@@ -3595,7 +3595,7 @@ do
 			}
 
 			local ah=a.load'o'
-			local ai=ah.Create(true,"Popup",ae.WindUI.Window,ae.WindUI,af)
+			local ai=ah.Create(true,"Popup",ae.wisdomskyui.Window,ae.wisdomskyui,af)
 
 			local aj=200
 
@@ -3614,7 +3614,7 @@ do
 					ag.Icon,
 					ag.Title..":"..ag.Icon,
 					0,
-					ae.WindUI.Window,
+					ae.wisdomskyui.Window,
 					"Popup",
 					true,
 					ae.IconThemed,
@@ -4664,17 +4664,17 @@ do
 
 		function ae.Init(af,ag)
 			if not ag.Folder then
-				warn"[ WindUI.ConfigManager ] Window.Folder is not specified."
+				warn"[ wisdomskyui.ConfigManager ] Window.Folder is not specified."
 				return false
 			end
 			if ab:IsStudio()or not writefile then
-				warn"[ WindUI.ConfigManager ] The config system doesn't work in the studio."
+				warn"[ wisdomskyui.ConfigManager ] The config system doesn't work in the studio."
 				return false
 			end
 
 			ad=ag
 			ae.Folder=ad.Folder
-			ae.Path="WindUI/"..tostring(ae.Folder).."/config/"
+			ae.Path="wisdomskyui/"..tostring(ae.Folder).."/config/"
 
 			if not isfolder(ae.Path)then
 				makefolder(ae.Path)
@@ -4693,7 +4693,7 @@ do
 
 		function ae.SetPath(af,ag)
 			if not ag then
-				warn"[ WindUI.ConfigManager ] Custom path is not specified."
+				warn"[ wisdomskyui.ConfigManager ] Custom path is not specified."
 				return false
 			end
 
@@ -4777,7 +4777,7 @@ do
 
 				local ak,al=pcall(function()
 						local ak=readfile or function()
-							warn"[ WindUI.ConfigManager ] The config system doesn't work in the studio."
+							warn"[ wisdomskyui.ConfigManager ] The config system doesn't work in the studio."
 							return nil
 						end
 						return ac:JSONDecode(ak(ai.Path))
@@ -4863,9 +4863,9 @@ do
 									return ai:Load()
 								end)
 							if al then
-								if ad.Debug then print("[ WindUI.ConfigManager ] AutoLoaded config: "..ag)end
+								if ad.Debug then print("[ wisdomskyui.ConfigManager ] AutoLoaded config: "..ag)end
 							else
-								warn("[ WindUI.ConfigManager ] Failed to AutoLoad config: "..ag.." - "..tostring(am))
+								warn("[ wisdomskyui.ConfigManager ] Failed to AutoLoad config: "..ag.." - "..tostring(am))
 							end
 						end)
 				end
@@ -6592,7 +6592,7 @@ do
 								as=nil
 							end
 
-							al.WindUI.CurrentInput=nil
+							al.wisdomskyui.CurrentInput=nil
 
 							if aB then
 								return
@@ -6825,7 +6825,7 @@ do
 
 			ai:Set(ak,false,ah.Window.NewElements)
 
-			local an=ah.WindUI.GenerateGUID()
+			local an=ah.wisdomskyui.GenerateGUID()
 
 			if ah.Window.NewElements and am.Animate then
 				if ai.Type=="Toggle"then
@@ -6837,11 +6837,11 @@ do
 								or ao.UserInputType==Enum.UserInputType.Touch
 							)
 							then
-								if ah.WindUI.CurrentInput and ah.WindUI.CurrentInput~=an then
+								if ah.wisdomskyui.CurrentInput and ah.wisdomskyui.CurrentInput~=an then
 									return
 								end
 
-								ah.WindUI.CurrentInput=an
+								ah.wisdomskyui.CurrentInput=an
 								am:Animate(ao,ai)
 							end
 						end)
@@ -7171,7 +7171,7 @@ do
 										ai=false
 										ay.ScrollingEnabled=true
 
-										ak.WindUI.CurrentInput=nil
+										ak.wisdomskyui.CurrentInput=nil
 
 										if ak.Window.NewElements then
 											ag(al.UIElements.SliderIcon.Frame.Thumb,0.2,{
@@ -7251,7 +7251,7 @@ do
 					end
 				end)
 
-			local az=ak.WindUI.GenerateGUID()
+			local az=ak.wisdomskyui.GenerateGUID()
 
 			ae.AddSignal(al.UIElements.SliderContainer.InputBegan,function(aA)
 					if al.Locked or ai then
@@ -7261,10 +7261,10 @@ do
 					aA.UserInputType==Enum.UserInputType.MouseButton1
 					or aA.UserInputType==Enum.UserInputType.Touch
 					then
-						if ak.WindUI.CurrentInput and ak.WindUI.CurrentInput~=az then
+						if ak.wisdomskyui.CurrentInput and ak.wisdomskyui.CurrentInput~=az then
 							return
 						end
-						ak.WindUI.CurrentInput=az
+						ak.wisdomskyui.CurrentInput=az
 
 						al:Set(ap,aA)
 
@@ -8009,7 +8009,7 @@ do
 					Visible=false,
 					Active=false,
 
-					Parent=ao.WindUI.DropdownGui,
+					Parent=ao.wisdomskyui.DropdownGui,
 					AnchorPoint=Vector2.new(1,0),
 				},{
 					ap.UIElements.Menu,
@@ -8025,7 +8025,7 @@ do
 			end
 
 			local function RecalculateListSize()
-				local at=ao.WindUI.DropdownGui.AbsoluteSize.Y
+				local at=ao.wisdomskyui.DropdownGui.AbsoluteSize.Y
 
 				local au=ap.UIElements.UIListLayout.AbsoluteContentSize.Y/ao.UIScale
 				local av=ap.SearchBarEnabled and(aq.SearchBarHeight+(aq.MenuPadding*3))
@@ -9240,7 +9240,7 @@ do
 								end
 							end)
 						if not ap then
-							al.WindUI:Notify{
+							al.wisdomskyui:Notify{
 								Title="Error",
 								Content="The "..ao.." is not copied. Error: "..aq,
 								Icon="x",
@@ -9248,7 +9248,7 @@ do
 							}
 						end
 					end
-				end,al.WindUI.UIScale)
+				end,al.wisdomskyui.UIScale)
 
 			function am.SetCode(ap,aq)
 				ao.Set(aq)
@@ -10122,7 +10122,7 @@ do
 					if ax and not aw.IsShowed then
 						aw.IsShowed=true
 
-						as:Colorpicker(aw,av.Window,av.WindUI,function(ay,az)
+						as:Colorpicker(aw,av.Window,av.wisdomskyui,function(ay,az)
 								aw:Update(ay,az)
 								aw.Default=ay
 								aw.Transparency=az
@@ -10363,7 +10363,7 @@ do
 
 			local au=am.ElementsModule
 
-			au.Load(an,at.Outline.Content,au.Elements,am.Window,am.WindUI,function()
+			au.Load(an,at.Outline.Content,au.Elements,am.Window,am.wisdomskyui,function()
 					if not an.Expandable then
 						an.Expandable=true
 						ap.Visible=true
@@ -10623,7 +10623,7 @@ do
 				an,
 				ao.Elements,
 				al.Window,
-				al.WindUI,
+				al.wisdomskyui,
 				function(ap,aq)
 					local ar=al.Tab and al.Tab.Gap or(al.Window.NewElements and 1 or 6)
 
@@ -10712,7 +10712,7 @@ do
 				an,
 				ao.Elements,
 				al.Window,
-				al.WindUI,
+				al.wisdomskyui,
 				function(ap,aq)
 					local ar=al.Tab and al.Tab.Gap or(al.Window.NewElements and 1 or 6)
 
@@ -10817,7 +10817,7 @@ do
 				an,
 				ao.Elements,
 				al.Window,
-				al.WindUI,
+				al.wisdomskyui,
 
 				nil,
 				ao,
@@ -10896,7 +10896,7 @@ do
 				and au.Y<=av.Y+aw.Y
 			end
 
-			local au=an.WindUI.GenerateGUID()
+			local au=an.wisdomskyui.GenerateGUID()
 
 			ai.AddSignal(at.CanvasGroup.Viewport.MouseEnter,function()
 					if ao.Interactive then
@@ -10919,11 +10919,11 @@ do
 						(av.UserInputType==Enum.UserInputType.MouseButton1)
 						or(av.UserInputType==Enum.UserInputType.Touch and not aq)
 						then
-							if an.WindUI.CurrentInput and an.WindUI.CurrentInput~=au then
+							if an.wisdomskyui.CurrentInput and an.wisdomskyui.CurrentInput~=au then
 								return
 							end
 
-							an.WindUI.CurrentInput=au
+							an.wisdomskyui.CurrentInput=au
 
 							ap=true
 							as=av.Position
@@ -10937,11 +10937,11 @@ do
 						av.UserInputType==Enum.UserInputType.MouseButton1
 						or av.UserInputType==Enum.UserInputType.Touch
 						then
-							if an.WindUI.CurrentInput and an.WindUI.CurrentInput~=au then
+							if an.wisdomskyui.CurrentInput and an.wisdomskyui.CurrentInput~=au then
 								return
 							end
 
-							an.WindUI.CurrentInput=nil
+							an.wisdomskyui.CurrentInput=nil
 
 							ap=false
 						end
@@ -11096,7 +11096,7 @@ do
 						at.GlobalIndex=#ak.AllElements+1
 						at.Parent=af
 						at.Window=ak
-						at.WindUI=al
+						at.wisdomskyui=al
 						at.UIScale=ao
 						at.ElementsModule=an local
 
@@ -11120,7 +11120,7 @@ do
 													ak.PendingConfigData[at.Flag]=nil
 												else
 													warn(
-														"[ WindUI ] Failed to apply pending config for '"
+														"[ wisdomskyui ] Failed to apply pending config for '"
 														..at.Flag
 														.."': "
 														..tostring(az)
@@ -11247,7 +11247,7 @@ do
 
 		function ao.Init(ap,aq,ar,as)
 			Window=ap
-			WindUI=aq
+			wisdomskyui=aq
 			ao.ToolTipParent=ar
 			ao.TabHighlight=as
 			return ao
@@ -11536,7 +11536,7 @@ do
 					ar.UIElements.ContainerFrameCanvas.ScrollSliderHolder,
 					Window,
 					4,
-					WindUI
+					wisdomskyui
 				)
 			end
 
@@ -11631,7 +11631,7 @@ do
 				ar.UIElements.ContainerFrame,
 				aA.Elements,
 				Window,
-				WindUI,
+				wisdomskyui,
 				nil,
 				aA,
 				aq,
@@ -12540,7 +12540,7 @@ do
 
 		return function(av)
 			local aw={
-				Title=av.Title or"wisdom ui",
+				Title=av.Title or"wisdomskyui",
 				Author=av.Author,
 				Icon=av.Icon,
 				IconSize=av.IconSize or 22,
@@ -12635,11 +12635,11 @@ do
 			end
 
 			if not ai:IsStudio()and aw.Folder and writefile then
-				if not isfolder("WindUI/"..aw.Folder)then
-					makefolder("WindUI/"..aw.Folder)
+				if not isfolder("wisdomskyui/"..aw.Folder)then
+					makefolder("wisdomskyui/"..aw.Folder)
 				end
-				if not isfolder("WindUI/"..aw.Folder.."/assets")then
-					makefolder("WindUI/"..aw.Folder.."/assets")
+				if not isfolder("wisdomskyui/"..aw.Folder.."/assets")then
+					makefolder("wisdomskyui/"..aw.Folder.."/assets")
 				end
 				if not isfolder(aw.Folder)then
 					makefolder(aw.Folder)
@@ -12776,7 +12776,7 @@ do
 					aw.UIElements.SideBarContainer.Content,
 					aw,
 					3,
-					av.WindUI
+					av.wisdomskyui
 				)
 			end
 
@@ -13049,7 +13049,7 @@ do
 								writefile(r,u)
 							end)
 						if not u then
-							warn("[ WindUI.Window.Background ] Failed to download video: "..tostring(v))
+							warn("[ wisdomskyui.Window.Background ] Failed to download video: "..tostring(v))
 						end
 					end
 
@@ -13057,9 +13057,9 @@ do
 							return getcustomasset(r)
 						end)
 					if not u then
-						warn("[ WindUI.Window.Background ] Failed to load custom asset: "..tostring(v))
+						warn("[ wisdomskyui.Window.Background ] Failed to load custom asset: "..tostring(v))
 					end
-					warn"[ WindUI.Window.Background ] VideoFrame may not work with custom video"
+					warn"[ wisdomskyui.Window.Background ] VideoFrame may not work with custom video"
 					l=v
 				end
 
@@ -13208,7 +13208,7 @@ do
 					Active=true,
 
 				},{
-					av.WindUI.UIScaleObj,
+					av.wisdomskyui.UIScaleObj,
 					aw.AcrylicPaint and aw.AcrylicPaint.Frame or nil,
 					b,
 					an.NewRoundFrame(aw.UICorner,"Squircle",{
@@ -13346,19 +13346,19 @@ do
 			an.AddSignal(aw.UIElements.Main.Main.Topbar.Left:GetPropertyChangedSignal"AbsoluteSize",function()
 					local z=0
 					local A=aw.UIElements.Main.Main.Topbar.Right.UIListLayout.AbsoluteContentSize.X
-					/av.WindUI.UIScale
+					/av.wisdomskyui.UIScale
 
-					z=aw.UIElements.Main.Main.Topbar.Left.AbsoluteSize.X/av.WindUI.UIScale
+					z=aw.UIElements.Main.Main.Topbar.Left.AbsoluteSize.X/av.wisdomskyui.UIScale
 					if aw.Topbar.ButtonsType~="Default"then
 						z=z+A+aw.UIPadding-4
 					end
 
 					aw.UIElements.Main.Main.Topbar.Center.Position=
-					UDim2.new(0,z+(aw.UIPadding/av.WindUI.UIScale),0.5,0)
+					UDim2.new(0,z+(aw.UIPadding/av.wisdomskyui.UIScale),0.5,0)
 					aw.UIElements.Main.Main.Topbar.Center.Size=UDim2.new(
 						1,
 						-z
-						-(aw.UIPadding/av.WindUI.UIScale)
+						-(aw.UIPadding/av.wisdomskyui.UIScale)
 						-(aw.Topbar.ButtonsType=="Default"and A+aw.UIPadding or 0),
 						1,
 						0
@@ -13369,7 +13369,7 @@ do
 				an.AddSignal(aw.UIElements.Main.Main.Topbar.Right:GetPropertyChangedSignal"AbsoluteSize",function()
 						aw.UIElements.Main.Main.Topbar.Left.Position=UDim2.new(
 							0,
-							(aw.UIElements.Main.Main.Topbar.Right.AbsoluteSize.X/av.WindUI.UIScale)+aw.UIPadding-4,
+							(aw.UIElements.Main.Main.Topbar.Right.AbsoluteSize.X/av.wisdomskyui.UIScale)+aw.UIPadding-4,
 							0,
 							0
 						)
@@ -13549,7 +13549,7 @@ do
 				aw.UIElements.BackgroundGradient=an.NewRoundFrame(aw.UICorner,"Squircle",{
 						Size=UDim2.new(1,0,1,0),
 						Parent=aw.UIElements.Main.Background,
-						ImageTransparency=aw.Transparent and av.WindUI.TransparencyValue or 0,
+						ImageTransparency=aw.Transparent and av.wisdomskyui.TransparencyValue or 0,
 					},{
 						A,
 					})
@@ -13626,7 +13626,7 @@ do
 
 			function aw.SetBackgroundTransparency(A,B)
 				local C=math.floor(tonumber(B)*10+0.5)/10
-				av.WindUI.TransparencyValue=C
+				av.wisdomskyui.TransparencyValue=C
 				aw:ToggleTransparency(C>0)
 			end
 
@@ -13651,9 +13651,9 @@ do
 				ap(aw.UIElements.Main,0.45,{
 						Size=not aw.IsFullscreen and B or UDim2.new(
 							0,
-							(av.WindUI.ScreenGui.AbsoluteSize.X-20)/av.WindUI.UIScale,
+							(av.wisdomskyui.ScreenGui.AbsoluteSize.X-20)/av.wisdomskyui.UIScale,
 							0,
-							(av.WindUI.ScreenGui.AbsoluteSize.Y-20-52)/av.WindUI.UIScale
+							(av.wisdomskyui.ScreenGui.AbsoluteSize.Y-20-52)/av.wisdomskyui.UIScale
 						),
 					},Enum.EasingStyle.Quint,Enum.EasingDirection.Out):Play()
 
@@ -13687,7 +13687,7 @@ do
 				SetSize(true)
 			end
 
-			an.AddSignal(av.WindUI.ScreenGui:GetPropertyChangedSignal"AbsoluteSize",function()
+			an.AddSignal(av.wisdomskyui.ScreenGui:GetPropertyChangedSignal"AbsoluteSize",function()
 					if aw.IsFullscreen then
 						SetSize()
 					end
@@ -13710,7 +13710,7 @@ do
 				aw.OnDestroyCallback=F
 			end
 
-			if av.WindUI.UseAcrylic then
+			if av.wisdomskyui.UseAcrylic then
 				aw.AcrylicPaint.AddParent(aw.UIElements.Main)
 			end
 
@@ -13759,7 +13759,7 @@ do
 						aw.UIElements.Main.Background.ImageTransparency=1
 						ap(aw.UIElements.Main.Background,0.4,{
 
-								ImageTransparency=aw.Transparent and av.WindUI.TransparencyValue or 0,
+								ImageTransparency=aw.Transparent and av.wisdomskyui.TransparencyValue or 0,
 							},Enum.EasingStyle.Exponential,Enum.EasingDirection.Out):Play()
 
 						if i then
@@ -13809,7 +13809,7 @@ do
 
 						aw.UIElements.Main:WaitForChild"Main".Visible=true
 
-						av.WindUI:ToggleAcrylic(true)
+						av.wisdomskyui:ToggleAcrylic(true)
 
 					end)
 			end
@@ -13826,7 +13826,7 @@ do
 						end)
 				end
 
-				av.WindUI:ToggleAcrylic(false)
+				av.wisdomskyui:ToggleAcrylic(false)
 
 				if aw.UIElements.Main and aw.UIElements.Main:WaitForChild"Main"then
 					aw.UIElements.Main.Main.Visible=false
@@ -13908,10 +13908,10 @@ do
 
 							task.wait(0.4)
 
-							av.WindUI.ScreenGui:Destroy()
-							av.WindUI.NotificationGui:Destroy()
-							av.WindUI.DropdownGui:Destroy()
-							av.WindUI.TooltipGui:Destroy()
+							av.wisdomskyui.ScreenGui:Destroy()
+							av.wisdomskyui.NotificationGui:Destroy()
+							av.wisdomskyui.DropdownGui:Destroy()
+							av.wisdomskyui.TooltipGui:Destroy()
 
 							an.DisconnectAll()
 
@@ -13935,9 +13935,9 @@ do
 			function aw.ToggleTransparency(C,F)
 
 				aw.Transparent=F
-				av.WindUI.Transparent=F
+				av.wisdomskyui.Transparent=F
 
-				aw.UIElements.Main.Background.ImageTransparency=F and av.WindUI.TransparencyValue or 0
+				aw.UIElements.Main.Background.ImageTransparency=F and av.wisdomskyui.TransparencyValue or 0
 
 			end
 
@@ -13979,12 +13979,12 @@ do
 			end
 
 			function aw.GetUIScale(C,F)
-				return av.WindUI.UIScale
+				return av.wisdomskyui.UIScale
 			end
 
 			function aw.SetUIScale(C,F)
-				av.WindUI.UIScale=F
-				ap(av.WindUI.UIScaleObj,0.2,{Scale=F},Enum.EasingStyle.Quint,Enum.EasingDirection.Out):Play()
+				av.wisdomskyui.UIScale=F
+				ap(av.wisdomskyui.UIScaleObj,0.2,{Scale=F},Enum.EasingStyle.Quint,Enum.EasingDirection.Out):Play()
 				return aw
 			end
 
@@ -14065,7 +14065,7 @@ do
 
 			local C=a.load'aa'
 			local F=a.load'ab'
-			local G=C.Init(aw,av.WindUI,av.WindUI.TooltipGui)
+			local G=C.Init(aw,av.wisdomskyui,av.wisdomskyui.TooltipGui)
 			G:OnChange(function(H)
 					aw.CurrentTab=H
 				end)
@@ -14074,7 +14074,7 @@ do
 
 			function aw.Tab(H,J)
 				J.Parent=aw.UIElements.SideBar.Frame
-				return G.New(J,av.WindUI.UIScale)
+				return G.New(J,av.wisdomskyui.UIScale)
 			end
 
 			function aw.SelectTab(H,J)
@@ -14086,7 +14086,7 @@ do
 					J,
 					aw.UIElements.SideBar.Frame,
 					aw.Folder,
-					av.WindUI.UIScale,
+					av.wisdomskyui.UIScale,
 					aw
 				)
 			end
@@ -14148,7 +14148,7 @@ do
 
 					TextPadding=14,
 				}
-				local N=H.Create(false,"Dialog",aw,av.WindUI,aw.UIElements.Main.Main)
+				local N=H.Create(false,"Dialog",aw,av.wisdomskyui,aw.UIElements.Main.Main)
 
 				N.UIElements.Main.Size=UDim2.new(0,M.Width,0,0)
 
@@ -14330,7 +14330,7 @@ do
 				return at:New(M,aw.UIElements.Main.Main.Topbar.Center.Holder)
 			end
 
-			local L=av.WindUI.GenerateGUID()
+			local L=av.wisdomskyui.GenerateGUID()
 
 			local function startResizing(M)
 				if aw.CanResize then
@@ -14343,11 +14343,11 @@ do
 
 					an.AddSignal(M.Changed,function()
 							if M.UserInputState==Enum.UserInputState.End then
-								if av.WindUI.CurrentInput and av.WindUI.CurrentInput~=L then
+								if av.wisdomskyui.CurrentInput and av.wisdomskyui.CurrentInput~=L then
 									return
 								end
 
-								av.WindUI.CurrentInput=nil
+								av.wisdomskyui.CurrentInput=nil
 
 								isResizing=false
 								aA.Active=false
@@ -14363,10 +14363,10 @@ do
 					M.UserInputType==Enum.UserInputType.MouseButton1
 					or M.UserInputType==Enum.UserInputType.Touch
 					then
-						if av.WindUI.CurrentInput and av.WindUI.CurrentInput~=L then
+						if av.wisdomskyui.CurrentInput and av.wisdomskyui.CurrentInput~=L then
 							return
 						end
-						av.WindUI.CurrentInput=L
+						av.wisdomskyui.CurrentInput=L
 
 						if aw.CanResize then
 							startResizing(M)
@@ -14400,7 +14400,7 @@ do
 				end)
 
 			an.AddSignal(az.MouseEnter,function()
-					if av.WindUI.CurrentInput and av.WindUI.CurrentInput~=L then
+					if av.wisdomskyui.CurrentInput and av.wisdomskyui.CurrentInput~=L then
 						return
 					end
 					if not isResizing then
@@ -14408,7 +14408,7 @@ do
 					end
 				end)
 			an.AddSignal(az.MouseLeave,function()
-					if av.WindUI.CurrentInput and av.WindUI.CurrentInput~=L then
+					if av.wisdomskyui.CurrentInput and av.wisdomskyui.CurrentInput~=L then
 						return
 					end
 					if not isResizing then
@@ -14504,7 +14504,7 @@ do
 end
 
 -- ============================================================================
--- [Main Entry: WindUI Core]
+-- [Main Entry: wisdomskyui Core]
 -- ============================================================================
 local aa = {
 	Window=nil,
@@ -14604,7 +14604,7 @@ local ax=at("UIScale",{
 aa.UIScaleObj=ax
 
 aa.ScreenGui=at("ScreenGui",{
-		Name="wisdom ui",
+		Name="wisdomskyui",
 		Parent=aw,
 		IgnoreGuiInset=true,
 		ScreenInsets="None",
@@ -14627,17 +14627,17 @@ aa.ScreenGui=at("ScreenGui",{
 	})
 
 aa.NotificationGui=at("ScreenGui",{
-		Name="wisdom ui/Notifications",
+		Name="wisdomskyui/Notifications",
 		Parent=aw,
 		IgnoreGuiInset=true,
 	})
 aa.DropdownGui=at("ScreenGui",{
-		Name="wisdom ui/Dropdowns",
+		Name="wisdomskyui/Dropdowns",
 		Parent=aw,
 		IgnoreGuiInset=true,
 	})
 aa.TooltipGui=at("ScreenGui",{
-		Name="wisdom ui/Tooltips",
+		Name="wisdomskyui/Tooltips",
 		Parent=aw,
 		IgnoreGuiInset=true,
 	})
@@ -14787,7 +14787,7 @@ function aa.Gradient(az,aA,aB)
 end
 
 function aa.Popup(az,aA)
-	aA.WindUI=aa
+	aA.wisdomskyui=aa
 	return a.load'u'.new(aA,aa.ScreenGui.Popups)
 end
 
@@ -14802,8 +14802,8 @@ function aa.CreateWindow(az,aA)
 	local aB=a.load'ae'
 
 	if not am:IsStudio()and writefile then
-		if not isfolder"WindUI"then
-			makefolder"WindUI"
+		if not isfolder"wisdomskyui"then
+			makefolder"wisdomskyui"
 		end
 		if aA.Folder then
 			makefolder(aA.Folder)
@@ -14812,7 +14812,7 @@ function aa.CreateWindow(az,aA)
 		end
 	end
 
-	aA.WindUI=aa
+	aA.wisdomskyui=aa
 	aA.Window=aa.Window
 	aA.Parent=aa.ScreenGui.Window
 
