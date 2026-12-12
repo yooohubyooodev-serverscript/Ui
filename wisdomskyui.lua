@@ -1,3 +1,20 @@
+--[==[
+          _         _                     _                _
+__      _(_)___  __| | ___  _ __ ___  ___| | ___   _ _   _(_)
+\ \ /\ / / / __|/ _` |/ _ \| '_ ` _ \/ __| |/ / | | | | | | |
+ \ V  V /| \__ \ (_| | (_) | | | | | \__ \   <| |_| | |_| | |
+  \_/\_/ |_|___/\__,_|\___/|_| |_| |_|___/_|\_\\__, |\__,_|_|
+                                               |___/
+
+	Based on WindUI (v1.6.65) by Footagesus
+	Original repository: https://github.com/Footagesus/WindUI
+	License: MIT
+
+	Credit: WindUI by Footagesus. This file is a renamed/modified
+	version of WindUI. The original copyright and license notice
+	must be kept in all copies or substantial portions of this file.
+]==]
+
 type ConfigType__DARKLUA_TYPE_a={
 	Object:Instance,
 	Camera:Instance?,
